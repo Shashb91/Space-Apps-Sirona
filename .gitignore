@@ -5,6 +5,9 @@ map_quality.txt
 *.part
 __pycache__/
 
+# NASA's polar files, downloaded by tools/make_polar_maps.py (750 MB; its result, UI/tif/poles, is kept)
+tools/polar_work/
+
 # Only in this workspace, never on GitHub
 reset_beta.py
 build_zip.py

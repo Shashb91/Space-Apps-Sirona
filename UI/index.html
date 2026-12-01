@@ -233,7 +233,11 @@
         <span id="exagValue">3×</span>
       </label>
       <!-- Music (music.js): music.mp3, next to this page, loops while it is on -->
-      <button id="musicToggle" class="music-button" type="button" aria-label="Music" aria-pressed="false"></button>
+      <div class="panel-buttons">
+        <button id="musicToggle" class="music-button" type="button" aria-label="Music" aria-pressed="false"></button>
+        <!-- Language (i18n.js): shows the flag of the language it switches to -->
+        <button id="langToggle" class="lang-button" type="button" aria-label="Français"></button>
+      </div>
       <audio id="music" src="music.mp3" loop preload="none"></audio>
     </div>
     <label class="tick grid-toggle">
@@ -266,9 +270,10 @@
   <dialog id="helpDialog" class="category-dialog help-dialog" aria-labelledby="helpTitle">
     <div class="help-head">
       <h2 id="helpTitle" class="help-title">Help</h2>
+      <span id="helpVersion" class="help-version" data-i18n="off"></span>
       <button type="button" id="helpClose" class="help-close" aria-label="Close the help">×</button>
     </div>
-    <div id="helpBody" class="help-body"></div>
+    <div id="helpBody" class="help-body" data-i18n="off"></div>
   </dialog>
 
   <aside id="missionsPanel" class="window side-panel framed" hidden>

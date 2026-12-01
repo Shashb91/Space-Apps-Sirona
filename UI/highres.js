@@ -38,7 +38,7 @@ export const highResShader = {
       vec3 hi = texture2D(highResMap, vec2(0.5 + 0.5 * t.x, 0.5 - 0.5 * t.y)).rgb;
       vec4 e = vec4(1.0 + t.x, 1.0 - t.x, 1.0 + t.y, 1.0 - t.y); // towards the W, E, S, N edges
       vec4 f = mix(step(0.0, e), clamp(e * 12.0, 0.0, 1.0), highResFade);
-      diffuseColor.rgb = mix(diffuseColor.rgb, hi, min(min(f.x, f.y), min(f.z, f.w)));
+      diffuseColor.rgb = mix(diffuseColor.rgb, hi, min(min(f.x, f.y), min(f.z, f.w)) * (1.0 - polarWC)); // the polar maps (polar.js) win at the poles
     }
   `,
 };

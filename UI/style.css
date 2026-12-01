@@ -395,9 +395,19 @@ body:not([data-mode="custom"]) .point-floats { display: none; }
 }
 #panel input[type="range"] { vertical-align: middle; width: 160px; }
 /* The relief slider, and the music button on the right (music.js) */
-#panel .panel-top { display: flex; align-items: center; gap: 12px; }
+#panel .panel-top { display: flex; align-items: flex-start; gap: 12px; }
+/* The speaker, and the language flag under it (i18n.js) */
+.panel-buttons { display: flex; flex-direction: column; gap: 4px; margin: -8px -2px 0 auto; }
+.lang-button {
+  flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: url("textures/flag_fr.png") center / 100% 100% no-repeat;
+}
+.lang-button:hover { background-image: url("textures/flag_fr_hover.png"); }
+.lang-button[data-lang="fr"] { background-image: url("textures/flag_en.png"); }
+.lang-button[data-lang="fr"]:hover { background-image: url("textures/flag_en_hover.png"); }
+.lang-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .music-button {
-  flex: none; width: 34px; height: 34px; margin: -8px -2px -8px auto; padding: 0;
+  flex: none; width: 34px; height: 34px; margin: 0; padding: 0;
   border: 0; border-radius: 9px; cursor: pointer;
   background: url("textures/music_off.png") center / 100% 100% no-repeat;
 }
@@ -634,7 +644,8 @@ body:not([data-mode="custom"]) .point-floats { display: none; }
 .help-dialog[open] { display: flex; flex-direction: column; }
 .help-body { flex: 1; min-height: 0; overflow-y: auto; padding-right: 12px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .help-head { display: flex; align-items: center; gap: 12px; margin: 0 12px 10px 0; }
-.help-title { flex: 1; margin: 0; font-size: 18px; font-weight: 600; color: var(--accent); }
+.help-title { flex: 0 1 auto; margin: 0; font-size: 18px; font-weight: 600; color: var(--accent); }
+.help-version { flex: 1; align-self: center; font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .help-close {
   all: unset; flex: none; width: 26px; height: 26px; margin-right: -6px; display: grid; place-items: center;
   border-radius: 5px; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer;

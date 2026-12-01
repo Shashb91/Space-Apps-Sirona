@@ -1,4 +1,6 @@
 import { el } from "./panel.js";
+import { getLang } from "./i18n.js";
+import { VERSION } from "./version.js";
 
 // The Help button (right of the bottom-left panel): a panel with the help of the mode shown, read
 // from help/<mode>.md. The Markdown is text only: headings, paragraphs, lists, **bold**, *italic*,
@@ -69,11 +71,12 @@ export function setupHelp(currentMode) {
   const dialog = document.getElementById("helpDialog");
   const body = document.getElementById("helpBody");
   const title = document.getElementById("helpTitle");
+  document.getElementById("helpVersion").textContent = `v${VERSION}`;
   const texts = new Map(); // mode → Promise of its Markdown
 
   async function open() {
     const mode = currentMode();
-    const file = FILES[mode] ?? FILES.visualisation;
+    const file = (getLang() === "fr" ? "help/fr/" : "help/") + (FILES[mode] ?? FILES.visualisation).slice("help/".length);
     title.textContent = "Help";
     body.replaceChildren(el("p", "help-note", "Loading…"));
     dialog.showModal();

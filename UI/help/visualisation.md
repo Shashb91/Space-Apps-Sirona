@@ -30,6 +30,7 @@ Explore the Moon and what is known about its surface. Tick the layers on the lef
 
 - **Relief exaggeration**: makes the hills and craters taller, from 1× (true) to 5×.
 - **Music**: the round button on the right plays or stops the music.
+- **Language**: the round flag under the speaker switches the whole interface to French (French flag) or back to English (British flag).
 - **Coordinate grid**: latitude and longitude lines.
 - **Direction arrows**: the yellow arrow points to the Sun, the green one to the Earth, at the time shown next to it.
 - **Sunlight**: lights the Moon from the real Sun's direction instead of from the camera.

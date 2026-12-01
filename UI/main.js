@@ -29,6 +29,8 @@ import {
 import { categoryShader, setupCategories } from "./categories.js";
 import { setupMusic } from "./music.js";
 import { setupHelp } from "./help.js";
+import { setupLanguage } from "./i18n.js";
+import { polarShader, setPolarExaggeration, updatePolar } from "./polar.js";
 import { highResShader, planHighRes, loadHighRes, clearHighRes } from "./highres.js";
 
 // ---------------------------------------------------------------------------
@@ -213,6 +215,7 @@ function applyExaggeration(exaggeration) {
       p[3 * i + 2] = unitDirs[3 * i + 2] * r;
     }
     positions.needsUpdate = true;
+    setPolarExaggeration(exaggeration);
     geometry.computeVertexNormals();
     fixSeamAndPoleNormals(relief);
     geometry.computeBoundingSphere();
@@ -1202,6 +1205,7 @@ renderer.setAnimationLoop((now) => {
     placeOverlays();
     pendingExaggeration = null;
   }
+  updatePolar(camera, renderer);
   if (viewShift !== viewShiftGoal || viewLift !== viewLiftGoal) stepViewShift(now);
   else lastShiftStep = 0;
   if (flight) updateFlight();
@@ -1235,6 +1239,7 @@ function extendMoonMaterial(material, parts) {
       join("head") +
       shader.fragmentShader
         .replace("#include <map_fragment>", `#include <map_fragment>\n${join("afterMap")}`)
+        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${join("afterNormal")}`)
         .replace("#include <opaque_fragment>", `#include <opaque_fragment>\n${join("afterLight")}`);
   };
 }
@@ -1248,7 +1253,8 @@ async function initMoon() {
   initContours();
 
   const material = new THREE.MeshStandardMaterial({ map: colorMap, roughness: 1, metalness: 0 });
-  extendMoonMaterial(material, [geologyShader, terrainShader, slopeShader, waterShader, temperatureShader, categoryShader, contourShader, searchShader, gridShader, highResShader]);
+  // polarShader first: it changes the map's colour, which the layers below then tint
+  extendMoonMaterial(material, [polarShader, geologyShader, terrainShader, slopeShader, waterShader, temperatureShader, categoryShader, contourShader, searchShader, gridShader, highResShader]);
   moon = new THREE.Mesh(fineRelief.geometry, material);
   moon.rotation.y = -Math.PI / 2; // put 0° longitude (near side centre) facing the camera
   moon.add(...allLayers.map((l) => l.group), selectionRing, probeMarker, ...pointMarkers, arrows.group, route.group, ...route.markers, ...areaMarkers);
@@ -1363,6 +1369,9 @@ async function setupGeology(layer) {
     onFilter: (match) => applyFilter(layer, match),
   });
 }
+
+// Last of the setup, so that every module has read its own English texts: then the page is translated
+setupLanguage();
 
 try {
   await initMoon();

@@ -1,3 +1,4 @@
+import { tr } from "./i18n.js";
 import { DataTexture, NearestFilter, SRGBColorSpace } from "three";
 import { el, formatLatLon } from "./panel.js";
 import { EARTH_MIN_EL, query, serverHelp } from "./api.js";
@@ -433,7 +434,7 @@ export function setupSearch({
     showAreas.token = token;
     panels = areas.map((a, i) => {
       const colour = Object.keys(AREA_COLOURS)[i];
-      const name = `Area ${i + 1}`;
+      const name = `${tr("Area")} ${i + 1}`;
       const nameIn = el("input", "area-name");
       Object.assign(nameIn, { value: name, maxLength: 24, spellcheck: false });
       nameIn.setAttribute("aria-label", "Area name");

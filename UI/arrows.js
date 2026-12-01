@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { query } from "./api.js";
 import { tagCanvas } from "./markers.js";
+import { tr, onLang } from "./i18n.js";
 
 // 3D arrows attached to the Moon (1 = one Moon radius): yellow to the Sun and green to the Earth
 // from the centre, red and blue out of the north and south poles. The Sun and Earth directions
@@ -37,15 +38,20 @@ function aim(arrow, from, direction) {
   arrow.quaternion.setFromUnitVectors(UP, direction.clone().normalize());
 }
 
-function makeLabel(key) {
-  const canvas = tagCanvas(ARROW_NAMES[key], ARROW_COLOURS[key]);
-  const material = new THREE.SpriteMaterial({
-    map: new THREE.CanvasTexture(canvas), sizeAttenuation: true, depthTest: false, transparent: true,
-  });
-  const sprite = new THREE.Sprite(material);
-  sprite.center.set(0, 0.5); // anchors the tag's left edge at its position, past the tip
+function drawLabel(sprite, key) {
+  const canvas = tagCanvas(tr(ARROW_NAMES[key]), ARROW_COLOURS[key]);
+  sprite.material.map?.dispose();
+  sprite.material.map = new THREE.CanvasTexture(canvas);
+  sprite.material.needsUpdate = true;
   sprite.scale.set((LABEL_HEIGHT * canvas.width) / canvas.height, LABEL_HEIGHT, 1);
+}
+
+function makeLabel(key) {
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ sizeAttenuation: true, depthTest: false, transparent: true }));
+  sprite.center.set(0, 0.5); // anchors the tag's left edge at its position, past the tip
   sprite.renderOrder = 2;
+  sprite.userData.key = key;
+  drawLabel(sprite, key);
   return sprite;
 }
 
@@ -69,6 +75,8 @@ export function createArrows() {
   sun.visible = earth.visible = sunLabel.visible = earthLabel.visible = false; // until the server has answered
   const group = new THREE.Group();
   group.add(sun, earth, north, south, sunLabel, earthLabel, northLabel, southLabel);
+  // The names change language with the page: the new drawing shows at the next frame
+  onLang(() => { for (const l of [sunLabel, earthLabel, northLabel, southLabel]) drawLabel(l, l.userData.key); });
 
   const cache = new Map(); // one day of hourly vectors per date
   let request = 0;
